@@ -17,7 +17,7 @@ class DealerBannerCarousel extends StatelessWidget {
     return Column(
       children: <Widget>[
         AspectRatio(
-          aspectRatio: 10 / 4,
+          aspectRatio: 8 / 3,
           child: PageView.builder(
             controller: controller.bannerPageController,
             itemCount: controller.banners.length,
