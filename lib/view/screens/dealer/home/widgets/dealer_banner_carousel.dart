@@ -14,79 +14,69 @@ class DealerBannerCarousel extends StatelessWidget {
   Widget build(final BuildContext context) {
     if (controller.banners.isEmpty) return const SizedBox.shrink();
 
-    return Container(
-      padding: EdgeInsets.all(AppResponsive.value(10, tablet: 14)),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(
-          AppResponsive.value(14, tablet: 18),
-        ),
-        boxShadow: <BoxShadow>[
-          BoxShadow(
-            color: AppColors.themeColor.withValues(alpha: .06),
-            blurRadius: 14,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
-      child: Column(
-        children: <Widget>[
-          SizedBox(
-            height: AppResponsive.value(138, tablet: 164),
-            child: PageView.builder(
-              controller: controller.bannerPageController,
-              itemCount: controller.banners.length,
-              onPageChanged: controller.onBannerChanged,
-              itemBuilder: (final BuildContext context, final int index) {
-                final String? imageUrl = controller.banners[index].imageUrl;
+    return Column(
+      children: <Widget>[
+        AspectRatio(
+          aspectRatio: 10 / 4,
+          child: PageView.builder(
+            controller: controller.bannerPageController,
+            itemCount: controller.banners.length,
+            onPageChanged: controller.onBannerChanged,
+            itemBuilder: (final BuildContext context, final int index) {
+              final String? imageUrl = controller.banners[index].imageUrl;
+
+              if (imageUrl == null || imageUrl.isEmpty) {
                 return ClipRRect(
-                  borderRadius: BorderRadius.circular(
-                    AppResponsive.value(9, tablet: 12),
-                  ),
-                  child: imageUrl == null || imageUrl.isEmpty
-                      ? const ColoredBox(color: AppColors.dashboardBanner)
-                      : CachedNetworkImage(
-                          imageUrl: imageUrl,
-                          fit: BoxFit.cover,
-                          width: double.infinity,
-                          placeholder: (context, url) => const ColoredBox(
-                            color: AppColors.dashboardBanner,
-                          ),
-                          errorWidget: (context, url, error) =>
-                              const ColoredBox(
-                                color: AppColors.dashboardBanner,
-                              ),
-                        ),
+                  borderRadius: BorderRadius.circular(AppResponsive.value(12)),
+                  child: Center(child: CircularProgressIndicator()),
                 );
-              },
-            ),
-          ),
-          Gap(AppResponsive.value(10, tablet: 12)),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List<Widget>.generate(controller.banners.length, (
-              final int index,
-            ) {
-              return AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                width: AppResponsive.value(
-                  controller.currentBanner == index ? 18 : 6,
+              }
+              return CachedNetworkImage(
+                imageUrl: imageUrl,
+                imageBuilder: (context, imageProvider) => Container(
+                  width: double.infinity,
+                  height: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(
+                      AppResponsive.value(12),
+                    ),
+                    image: DecorationImage(
+                      image: imageProvider,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                 ),
-                height: AppResponsive.value(6),
-                margin: EdgeInsets.symmetric(
-                  horizontal: AppResponsive.value(3),
-                ),
-                decoration: BoxDecoration(
-                  color: controller.currentBanner == index
-                      ? AppColors.themeColor
-                      : AppColors.colorC1C8C2,
-                  borderRadius: BorderRadius.circular(AppResponsive.value(5)),
-                ),
+                placeholder: (context, url) =>
+                    const ColoredBox(color: AppColors.dashboardBanner),
+                errorWidget: (context, url, error) =>
+                    const ColoredBox(color: AppColors.dashboardBanner),
               );
-            }),
+            },
           ),
-        ],
-      ),
+        ),
+        Gap(AppResponsive.value(10, tablet: 12)),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List<Widget>.generate(controller.banners.length, (
+            final int index,
+          ) {
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              width: AppResponsive.value(
+                controller.currentBanner == index ? 18 : 6,
+              ),
+              height: AppResponsive.value(6),
+              margin: EdgeInsets.symmetric(horizontal: AppResponsive.value(3)),
+              decoration: BoxDecoration(
+                color: controller.currentBanner == index
+                    ? AppColors.themeColor
+                    : AppColors.colorC1C8C2,
+                borderRadius: BorderRadius.circular(AppResponsive.value(5)),
+              ),
+            );
+          }),
+        ),
+      ],
     );
   }
 }
