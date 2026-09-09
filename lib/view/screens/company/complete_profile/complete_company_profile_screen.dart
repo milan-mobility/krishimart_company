@@ -47,159 +47,154 @@ class CompleteCompanyProfileScreen extends StatelessWidget {
                 AppResponsive.value(16, tablet: 28),
                 AppResponsive.value(110, tablet: 130),
               ),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: AppResponsive.contentWidth,
-                ),
-                child: Column(
-                  children: <Widget>[
-                    CompanyProfileSectionCard(
-                      title: 'Basic Information',
-                      iconAsset: Assets.png.icBasicForm.path,
-                      child: Column(
-                        children: <Widget>[
-                          CompanyProfileTextField(
-                            label: 'Company Name',
-                            hintText: 'Enter company name',
-                            controller: controller.txtCompanyName,
-                            isRequired: true,
-                            textCapitalization: TextCapitalization.words,
-                          ),
-                          Gap(AppResponsive.value(14, tablet: 18)),
-                          CompanyProfileTextField(
-                            label: 'Email',
-                            hintText: 'Enter your email',
-                            controller: controller.txtEmail,
-                            isRequired: true,
-                            keyboardType: TextInputType.emailAddress,
-                            additionalValidator: (final String? value) {
-                              if ((value ?? '').isEmpty) {
-                                return 'Email cannot be empty'.tr;
-                              } else if (!(value ?? '').isEmail) {
-                                return 'Please enter valid email'.tr;
-                              }
-                              return null;
-                            },
-                          ),
-                          Gap(AppResponsive.value(14, tablet: 18)),
-                          CompanyProfileTextField(
-                            label: 'GST Number',
-                            hintText: 'Enter GST number',
-                            controller: controller.txtGstNumber,
-                            isRequired: true,
-                            maxLength: 15,
-                            textCapitalization: TextCapitalization.characters,
-                            additionalValidator: (final String? value) {
-                              final String gstin =
-                                  value?.trim().toUpperCase() ?? '';
-                              final RegExp gstinPattern = RegExp(
-                                r'^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$',
-                              );
+              child: Column(
+                children: <Widget>[
+                  CompanyProfileSectionCard(
+                    title: 'Basic Information',
+                    iconAsset: Assets.png.icBasicForm.path,
+                    child: Column(
+                      children: <Widget>[
+                        CompanyProfileTextField(
+                          label: 'Company Name',
+                          hintText: 'Enter company name',
+                          controller: controller.txtCompanyName,
+                          isRequired: true,
+                          textCapitalization: TextCapitalization.words,
+                        ),
+                        Gap(AppResponsive.value(14, tablet: 18)),
+                        CompanyProfileTextField(
+                          label: 'Email',
+                          hintText: 'Enter your email',
+                          controller: controller.txtEmail,
+                          isRequired: true,
+                          keyboardType: TextInputType.emailAddress,
+                          additionalValidator: (final String? value) {
+                            if ((value ?? '').isEmpty) {
+                              return 'Email cannot be empty'.tr;
+                            } else if (!(value ?? '').isEmail) {
+                              return 'Please enter valid email'.tr;
+                            }
+                            return null;
+                          },
+                        ),
+                        Gap(AppResponsive.value(14, tablet: 18)),
+                        CompanyProfileTextField(
+                          label: 'GST Number',
+                          hintText: 'Enter GST number',
+                          controller: controller.txtGstNumber,
+                          isRequired: true,
+                          maxLength: 15,
+                          textCapitalization: TextCapitalization.characters,
+                          additionalValidator: (final String? value) {
+                            final String gstin =
+                                value?.trim().toUpperCase() ?? '';
+                            final RegExp gstinPattern = RegExp(
+                              r'^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$',
+                            );
 
-                              if (!gstinPattern.hasMatch(gstin)) {
-                                return 'Enter a valid GSTIN'.tr;
-                              }
-                              return null;
-                            },
-                          ),
-                          Gap(AppResponsive.value(14, tablet: 18)),
-                          CompanyProfileTextField(
-                            label: 'CIN Number',
-                            hintText: 'Enter CIN number',
-                            controller: controller.txtCinNumber,
-                            isRequired: true,
-                            textCapitalization: TextCapitalization.characters,
-                          ),
-                          Gap(AppResponsive.value(14, tablet: 18)),
-                          CompanyProfileTextField(
-                            label: 'PAN Number',
-                            hintText: 'Enter PAN number',
-                            controller: controller.txtPanNumber,
-                            isRequired: true,
-                            textCapitalization: TextCapitalization.characters,
-                          ),
-                          Gap(AppResponsive.value(14, tablet: 18)),
-                          CompanyProfileTextField(
-                            label: 'TAN Number',
-                            hintText: 'Enter TAN number (Optional)',
-                            controller: controller.txtTanNumber,
-                            textCapitalization: TextCapitalization.characters,
-                          ),
-                        ],
-                      ),
+                            if (!gstinPattern.hasMatch(gstin)) {
+                              return 'Enter a valid GSTIN'.tr;
+                            }
+                            return null;
+                          },
+                        ),
+                        Gap(AppResponsive.value(14, tablet: 18)),
+                        CompanyProfileTextField(
+                          label: 'CIN Number',
+                          hintText: 'Enter CIN number',
+                          controller: controller.txtCinNumber,
+                          isRequired: true,
+                          textCapitalization: TextCapitalization.characters,
+                        ),
+                        Gap(AppResponsive.value(14, tablet: 18)),
+                        CompanyProfileTextField(
+                          label: 'PAN Number',
+                          hintText: 'Enter PAN number',
+                          controller: controller.txtPanNumber,
+                          isRequired: true,
+                          textCapitalization: TextCapitalization.characters,
+                        ),
+                        Gap(AppResponsive.value(14, tablet: 18)),
+                        CompanyProfileTextField(
+                          label: 'TAN Number',
+                          hintText: 'Enter TAN number (Optional)',
+                          controller: controller.txtTanNumber,
+                          textCapitalization: TextCapitalization.characters,
+                        ),
+                      ],
                     ),
-                    Gap(AppResponsive.value(20, tablet: 24)),
-                    CompanyBusinessCategorySection(controller: controller),
-                    Gap(AppResponsive.value(20, tablet: 24)),
-                    CompanyProfileSectionCard(
-                      title: 'Company Address',
-                      iconAsset: Assets.png.icCompanyForm.path,
-                      trailing: LocationAutofillButton(
-                        isLoading: controller.isAutoFillingLocation,
-                        onPressed: controller.autoFillLocation,
-                      ),
-                      child: Column(
-                        children: <Widget>[
-                          CompanyProfileTextField(
-                            label: 'Address Line 1',
-                            hintText: 'Enter address line 1',
-                            controller: controller.txtAddressLine1,
-                            isRequired: true,
-                            textCapitalization: TextCapitalization.words,
-                          ),
-                          Gap(AppResponsive.value(14, tablet: 18)),
-                          CompanyProfileTextField(
-                            label: 'Address Line 2 (Optional)',
-                            hintText: 'Enter address line 2',
-                            controller: controller.txtAddressLine2,
-                            textCapitalization: TextCapitalization.words,
-                          ),
-                          Gap(AppResponsive.value(14, tablet: 18)),
-                          GetBuilder<CommonController>(
-                            builder: (final CommonController commonController) {
-                              return Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: DealerProfileDropDownField(
-                                      label: 'State',
-                                      hintText: 'Select State',
-                                      items: commonController.states,
-                                      value: controller.selectedState,
-                                      onChanged: controller.selectState,
-                                    ),
-                                  ),
-                                  Gap(AppResponsive.value(14, tablet: 18)),
-                                  Expanded(
-                                    child: DealerProfileDropDownField(
-                                      label: 'District',
-                                      hintText: 'Select District',
-                                      items: commonController.districts,
-                                      value: controller.selectedDistrict,
-                                      onChanged: controller.selectDistrict,
-                                    ),
-                                  ),
-                                ],
-                              );
-                            },
-                          ),
-                          Gap(AppResponsive.value(14, tablet: 18)),
-                          CompanyProfileTextField(
-                            label: 'Pincode',
-                            hintText: 'Enter pincode',
-                            maxLength: 6,
-                            minLength: 6,
-                            minLengthErrorText: 'Pincode must be 6 digits',
-                            controller: controller.txtPincode,
-                            isRequired: true,
-                            keyboardType: TextInputType.number,
-                          ),
-                        ],
-                      ),
+                  ),
+                  Gap(AppResponsive.value(20, tablet: 24)),
+                  CompanyBusinessCategorySection(controller: controller),
+                  Gap(AppResponsive.value(20, tablet: 24)),
+                  CompanyProfileSectionCard(
+                    title: 'Company Address',
+                    iconAsset: Assets.png.icCompanyForm.path,
+                    trailing: LocationAutofillButton(
+                      isLoading: controller.isAutoFillingLocation,
+                      onPressed: controller.autoFillLocation,
                     ),
-                    Gap(AppResponsive.value(20, tablet: 24)),
-                    CompanyLicenseCertificatesSection(controller: controller),
-                  ],
-                ),
+                    child: Column(
+                      children: <Widget>[
+                        CompanyProfileTextField(
+                          label: 'Address Line 1',
+                          hintText: 'Enter address line 1',
+                          controller: controller.txtAddressLine1,
+                          isRequired: true,
+                          textCapitalization: TextCapitalization.words,
+                        ),
+                        Gap(AppResponsive.value(14, tablet: 18)),
+                        CompanyProfileTextField(
+                          label: 'Address Line 2 (Optional)',
+                          hintText: 'Enter address line 2',
+                          controller: controller.txtAddressLine2,
+                          textCapitalization: TextCapitalization.words,
+                        ),
+                        Gap(AppResponsive.value(14, tablet: 18)),
+                        GetBuilder<CommonController>(
+                          builder: (final CommonController commonController) {
+                            return Row(
+                              children: <Widget>[
+                                Expanded(
+                                  child: DealerProfileDropDownField(
+                                    label: 'State',
+                                    hintText: 'Select State',
+                                    items: commonController.states,
+                                    value: controller.selectedState,
+                                    onChanged: controller.selectState,
+                                  ),
+                                ),
+                                Gap(AppResponsive.value(14, tablet: 18)),
+                                Expanded(
+                                  child: DealerProfileDropDownField(
+                                    label: 'District',
+                                    hintText: 'Select District',
+                                    items: commonController.districts,
+                                    value: controller.selectedDistrict,
+                                    onChanged: controller.selectDistrict,
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                        Gap(AppResponsive.value(14, tablet: 18)),
+                        CompanyProfileTextField(
+                          label: 'Pincode',
+                          hintText: 'Enter pincode',
+                          maxLength: 6,
+                          minLength: 6,
+                          minLengthErrorText: 'Pincode must be 6 digits',
+                          controller: controller.txtPincode,
+                          isRequired: true,
+                          keyboardType: TextInputType.number,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Gap(AppResponsive.value(20, tablet: 24)),
+                  CompanyLicenseCertificatesSection(controller: controller),
+                ],
               ),
             ),
           ),

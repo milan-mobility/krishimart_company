@@ -37,13 +37,7 @@ class CompanyHomeScreen extends StatelessWidget {
                       padding: EdgeInsets.all(
                         AppResponsive.value(16, tablet: 28),
                       ),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: AppResponsive.contentWidth,
-                          minHeight: MediaQuery.sizeOf(context).height,
-                        ),
-                        child: CompanyDashboardContent(controller: controller),
-                      ),
+                      child: CompanyDashboardContent(controller: controller),
                     ),
                   ),
                 ),

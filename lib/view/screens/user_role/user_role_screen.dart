@@ -43,48 +43,43 @@ class UserRoleScreen extends StatelessWidget {
                   children: <Widget>[
                     const RoleBackgroundWidget(),
                     Center(
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: AppResponsive.contentWidth,
+                      child: SingleChildScrollView(
+                        padding: EdgeInsets.fromLTRB(
+                          AppResponsive.value(24, tablet: 40),
+                          AppResponsive.value(24, tablet: 34),
+                          AppResponsive.value(24, tablet: 40),
+                          AppResponsive.value(20, tablet: 30),
                         ),
-                        child: SingleChildScrollView(
-                          padding: EdgeInsets.fromLTRB(
-                            AppResponsive.value(24, tablet: 40),
-                            AppResponsive.value(24, tablet: 34),
-                            AppResponsive.value(24, tablet: 40),
-                            AppResponsive.value(20, tablet: 30),
-                          ),
-                          child: Column(
-                            children: <Widget>[
-                              const RoleSelectionHeaderWidget(),
-                              Gap(AppResponsive.value(34, tablet: 44)),
-                              RoleOptionCard(
-                                title: 'Company',
-                                description:
-                                    'I am a company and want to showcase my products',
-                                iconAsset: Assets.png.icCompany.path,
-                                color: AppColors.roleCompany,
-                                iconBackgroundColor:
-                                    AppColors.roleCompanyIconBackground,
-                                onTap: () =>
-                                    controller.selectRole(UserType.company),
-                              ),
-                              Gap(AppResponsive.value(22, tablet: 28)),
-                              RoleOptionCard(
-                                title: 'Dealer',
-                                description:
-                                    'I am a dealer and want to sell products',
-                                iconAsset: Assets.png.icDealer.path,
-                                color: AppColors.roleDealer,
-                                iconBackgroundColor:
-                                    AppColors.roleDealerIconBackground,
-                                onTap: () =>
-                                    controller.selectRole(UserType.dealer),
-                              ),
-                              Gap(AppResponsive.value(44, tablet: 56)),
-                              const RoleBenefitsSection(),
-                            ],
-                          ),
+                        child: Column(
+                          children: <Widget>[
+                            const RoleSelectionHeaderWidget(),
+                            Gap(AppResponsive.value(34, tablet: 44)),
+                            RoleOptionCard(
+                              title: 'Company',
+                              description:
+                                  'I am a company and want to showcase my products',
+                              iconAsset: Assets.png.icCompany.path,
+                              color: AppColors.roleCompany,
+                              iconBackgroundColor:
+                                  AppColors.roleCompanyIconBackground,
+                              onTap: () =>
+                                  controller.selectRole(UserType.company),
+                            ),
+                            Gap(AppResponsive.value(22, tablet: 28)),
+                            RoleOptionCard(
+                              title: 'Dealer',
+                              description:
+                                  'I am a dealer and want to sell products',
+                              iconAsset: Assets.png.icDealer.path,
+                              color: AppColors.roleDealer,
+                              iconBackgroundColor:
+                                  AppColors.roleDealerIconBackground,
+                              onTap: () =>
+                                  controller.selectRole(UserType.dealer),
+                            ),
+                            Gap(AppResponsive.value(44, tablet: 56)),
+                            const RoleBenefitsSection(),
+                          ],
                         ),
                       ),
                     ),

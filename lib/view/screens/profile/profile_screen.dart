@@ -23,30 +23,25 @@ class ProfileScreen extends StatelessWidget {
           init: ProfileController(Get.find(), Get.find()),
           builder: (final ProfileController controller) {
             return SafeArea(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: AppResponsive.contentWidth,
-                ),
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.all(AppResponsive.value(18, tablet: 28)),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text('My Profile'.tr, style: profileTitle),
-                      SizedBox(height: AppResponsive.value(20, tablet: 26)),
-                      ProfileHeaderWidget(
-                        role: controller.sharedPref.getUserRole,
-                      ),
-                      SizedBox(height: AppResponsive.value(22, tablet: 28)),
-                      ProfileMenuListWidget(
-                        items: controller.menuItems,
-                        onItemTap: controller.onMenuItemTap,
-                        languages: controller.languageOptions,
-                        selectedLanguageCode: controller.selectedLanguageCode,
-                        onLanguageSelected: controller.changeLanguage,
-                      ),
-                    ],
-                  ),
+              child: SingleChildScrollView(
+                padding: EdgeInsets.all(AppResponsive.value(18, tablet: 28)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text('My Profile'.tr, style: profileTitle),
+                    SizedBox(height: AppResponsive.value(20, tablet: 26)),
+                    ProfileHeaderWidget(
+                      role: controller.sharedPref.getUserRole,
+                    ),
+                    SizedBox(height: AppResponsive.value(22, tablet: 28)),
+                    ProfileMenuListWidget(
+                      items: controller.menuItems,
+                      onItemTap: controller.onMenuItemTap,
+                      languages: controller.languageOptions,
+                      selectedLanguageCode: controller.selectedLanguageCode,
+                      onLanguageSelected: controller.changeLanguage,
+                    ),
+                  ],
                 ),
               ),
             );

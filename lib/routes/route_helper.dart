@@ -18,7 +18,6 @@ import 'package:krishi_mart/view/screens/profile/profile_screen.dart';
 import 'package:krishi_mart/view/screens/splash/splash_screen.dart';
 import 'package:krishi_mart/view/screens/user_role/user_role_screen.dart';
 import 'package:krishi_mart/view/screens/verify_otp/verify_otp_screen.dart';
-import 'package:krishi_mart/view/screens/videos/videos_screen.dart';
 
 class RouteHelper {
   //Auth Module
@@ -71,7 +70,6 @@ class RouteHelper {
       name: dealerHome,
       page: () => getRoute(const DealerHomeScreen()),
     ),
-    GetPage<dynamic>(name: videos, page: () => getRoute(VideosScreen())),
     GetPage<dynamic>(
       name: profile,
       page: () => getRoute(const ProfileScreen()),

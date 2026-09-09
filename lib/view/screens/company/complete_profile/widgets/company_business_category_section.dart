@@ -26,17 +26,27 @@ class CompanyBusinessCategorySection extends StatelessWidget {
             style: companyProfileFieldLabel,
           ),
           Gap(AppResponsive.value(9, tablet: 12)),
-          Row(
-            children: controller.commonController.categories
-                .map(
-                  (final category) => CompanyCategoryTile(
-                    title: category.name ?? '',
-                    imageUrl: category.image,
-                    isSelected: controller.isCategorySelected(category),
-                    onTap: () => controller.toggleCategory(category),
-                  ),
-                )
-                .toList(),
+          SizedBox(
+            height: AppResponsive.value(140, tablet: 160),
+            child: GridView.builder(
+              scrollDirection: Axis.horizontal,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisExtent: AppResponsive.value(108, tablet: 126),
+                mainAxisSpacing: AppResponsive.value(6, tablet: 8),
+                crossAxisSpacing: AppResponsive.value(8, tablet: 10),
+              ),
+              itemCount: controller.commonController.categories.length,
+              itemBuilder: (final BuildContext context, final int index) {
+                final category = controller.commonController.categories[index];
+                return CompanyCategoryTile(
+                  title: category.name ?? '',
+                  imageUrl: category.image,
+                  isSelected: controller.isCategorySelected(category),
+                  onTap: () => controller.toggleCategory(category),
+                );
+              },
+            ),
           ),
         ],
       ),

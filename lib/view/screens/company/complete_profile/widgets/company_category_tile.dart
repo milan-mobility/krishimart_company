@@ -21,7 +21,8 @@ class CompanyCategoryTile extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) {
-    return Expanded(
+    return SizedBox(
+      width: AppResponsive.value(108, tablet: 126),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: AppResponsive.value(3)),
         child: Material(
