@@ -52,17 +52,10 @@ class NotificationListRow extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       notification.title ?? '',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: Styles.homeProductCompany,
                     ),
                     SizedBox(height: AppResponsive.value(4)),
-                    Text(
-                      notification.message ?? '',
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: Styles.homeBody,
-                    ),
+                    Text(notification.message ?? '', style: Styles.homeBody),
                   ],
                 ),
               ),

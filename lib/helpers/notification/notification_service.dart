@@ -14,6 +14,7 @@ import 'package:krishi_mart/data/model/notification_model.dart';
 import 'package:krishi_mart/data/pref_helper/shared_pref_helper.dart';
 import 'package:krishi_mart/data/repository/notifications_repo.dart';
 import 'package:krishi_mart/helpers/app_colors.dart';
+import 'package:krishi_mart/routes/route_helper.dart';
 import 'package:krishi_mart/view/screens/notification/controller/notification_controller.dart';
 
 class NotificationService with WidgetsBindingObserver {
@@ -67,13 +68,9 @@ class NotificationService with WidgetsBindingObserver {
 
     await _handleLocalNotificationLaunch();
 
-    // Android data-only pushes are shown through flutter_local_notifications.
-    // Its launch details confirm an actual notification tap; processing an FCM
-    // initial message here can reuse a stale payload when the user opens the
-    // app normally. iOS uses the FCM initial-message flow.
-    if (!Platform.isAndroid) {
-      await _handleTerminatedNotification();
-    }
+    // FCM provides the tap that launched a terminated app through this API.
+    // This is needed on Android for notification-payload pushes and on iOS.
+    await _handleTerminatedNotification();
   }
 
   void _registerAppLifecycleObserver() {
@@ -326,16 +323,8 @@ class NotificationService with WidgetsBindingObserver {
 
         debugPrint('FCM DATA => ${message.data}');
 
-        if (message.data.isEmpty) {
-          return;
-        }
-
         unawaited(
-          redirectFromNotification(
-            PushNotificationModel.fromJson(
-              Map<String, dynamic>.from(message.data),
-            ),
-          ),
+          redirectFromNotification(_notificationFromRemoteMessage(message)),
         );
       } catch (e) {
         debugPrint('onMessageOpenedApp error => $e');
@@ -356,13 +345,7 @@ class NotificationService with WidgetsBindingObserver {
 
       debugPrint('FCM DATA => ${message.data}');
 
-      if (message.data.isEmpty) {
-        return;
-      }
-
-      _pendingInitialNotification = PushNotificationModel.fromJson(
-        Map<String, dynamic>.from(message.data),
-      );
+      _pendingInitialNotification = _notificationFromRemoteMessage(message);
       _deliverPendingInitialNotification();
     } catch (e) {
       debugPrint('getInitialMessage error => $e');
@@ -510,29 +493,28 @@ class NotificationService with WidgetsBindingObserver {
     // read and refresh shared notification state before navigating.
     await _refreshNotificationData(notification);
 
-    /*switch (notification.type) {
-      case 'appointment':
-        final String appointmentId =
-            notification.appointmentId?.toString() ?? '';
+    if (Get.currentRoute == RouteHelper.notificationScreen) {
+      if (Get.isRegistered<NotificationController>()) {
+        await Get.find<NotificationController>().refreshNotifications();
+      }
+      return;
+    }
 
-        debugPrint('Redirect appointment => $appointmentId');
+    Get.toNamed(RouteHelper.notificationScreen);
+  }
 
-        Get.toNamed(
-          RouteHelper.appointmentDetail,
-          arguments: {
-            'appointment_id': appointmentId,
-            'appointmentType': AppointmentType.upcoming,
-          },
-        );
-        break;
+  PushNotificationModel _notificationFromRemoteMessage(
+    final RemoteMessage message,
+  ) {
+    final Map<String, dynamic> data = Map<String, dynamic>.from(message.data);
+    final RemoteNotification? remoteNotification = message.notification;
 
-      case 'profile':
-        Get.toNamed(RouteHelper.doctorProfile);
-        break;
+    if (remoteNotification != null) {
+      data.putIfAbsent('title', () => remoteNotification.title ?? '');
+      data.putIfAbsent('body', () => remoteNotification.body ?? '');
+    }
 
-      default:
-        debugPrint('Unknown notification type => ${notification.type}');
-    }*/
+    return PushNotificationModel.fromJson(data);
   }
 
   Future<void> _refreshNotificationData(
