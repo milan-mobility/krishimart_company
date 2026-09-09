@@ -63,7 +63,7 @@ class SplashScreen extends StatelessWidget {
                 ),
                 Gap(AppResponsive.value(20, tablet: 70)),
                 Text(
-                  'SECURE DATA HUB'.tr,
+                  'Advick Data Analytics Lab',
                   style: interW500.copyWith(
                     fontSize: 14,
                     color: AppColors.color717973,

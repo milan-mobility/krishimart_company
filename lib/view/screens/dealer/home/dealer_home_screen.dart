@@ -44,6 +44,11 @@ class DealerHomeScreen extends StatelessWidget {
                               ?.profile
                               ?.shopName ??
                           '',
+                      profileImageUrl: commonController
+                          .userProfileModel
+                          ?.data
+                          ?.user
+                          ?.profilePhotoUrl,
                     );
                   },
                 ),
