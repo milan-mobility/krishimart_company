@@ -61,7 +61,6 @@ class EditCompanyProfileScreen extends StatelessWidget {
                           hintText: 'Enter company name',
                           controller: controller.txtCompanyName,
                           isRequired: true,
-                          readOnly: true,
                           textCapitalization: TextCapitalization.words,
                         ),
                         Gap(AppResponsive.value(14, tablet: 18)),

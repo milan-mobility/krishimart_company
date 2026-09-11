@@ -91,58 +91,64 @@ class ProfileHeaderWidget extends StatelessWidget {
                       ),
                     ),
               Gap(AppResponsive.value(16, tablet: 20)),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    role == UserType.company.name
-                        ? commonController
-                                  .userProfileModel
-                                  ?.data
-                                  ?.profile
-                                  ?.companyName ??
-                              ''
-                        : commonController
-                                  .userProfileModel
-                                  ?.data
-                                  ?.profile
-                                  ?.shopName ??
-                              '',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: profileName,
-                  ),
-                  Gap(AppResponsive.value(5)),
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                    decoration: BoxDecoration(
-                      color: AppColors.color1F6D1A,
-                      borderRadius: BorderRadius.circular(20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      role == UserType.company.name
+                          ? commonController
+                                    .userProfileModel
+                                    ?.data
+                                    ?.profile
+                                    ?.companyName ??
+                                ''
+                          : commonController
+                                    .userProfileModel
+                                    ?.data
+                                    ?.profile
+                                    ?.shopName ??
+                                '',
+                      style: profileName,
                     ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.verified, size: 15, color: Colors.white),
-                        Gap(AppResponsive.value(5, tablet: 8, largeTablet: 13)),
-                        Text(
-                          ((commonController
-                                          .userProfileModel
-                                          ?.data
-                                          ?.profile
-                                          ?.verificationStatus) ??
-                                      '')
-                                  .capitalizeFirst ??
-                              '',
-                          style: interW500.copyWith(
-                            color: Colors.white,
-                            fontSize: 12,
+                    Gap(AppResponsive.value(5)),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.color1F6D1A,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.verified, size: 15, color: Colors.white),
+                          Gap(
+                            AppResponsive.value(5, tablet: 8, largeTablet: 13),
                           ),
-                        ),
-                      ],
+                          Text(
+                            ((commonController
+                                            .userProfileModel
+                                            ?.data
+                                            ?.profile
+                                            ?.verificationStatus) ??
+                                        '')
+                                    .capitalizeFirst ??
+                                '',
+                            style: interW500.copyWith(
+                              color: Colors.white,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-              const Spacer(),
+              Gap(5),
               InkWell(
                 onTap: () {
                   if (Get.find<SharedPreferenceHelper>().getUserRole ==

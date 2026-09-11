@@ -35,15 +35,6 @@ class EditDealerProfileScreen extends StatelessWidget {
           appBar: CommonAppbar(
             title: 'Dealer Profile'.tr,
             backgroundColor: AppColors.white,
-            actions: <Widget>[
-              IconButton(
-                onPressed: () {},
-                icon: Icon(
-                  Icons.notifications_none,
-                  color: AppColors.themeColor,
-                ),
-              ),
-            ],
           ),
           body: Form(
             key: controller.formKey,
