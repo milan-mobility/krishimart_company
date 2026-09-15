@@ -90,8 +90,7 @@ class EditCompanyProfileController extends GetxController {
         'state_id': selectedState?.id,
         'district_id': selectedDistrict?.id,
         'postal_code': txtPincode.text.trim(),
-        if (profilePicture.isNotEmpty &&
-            !Utility.checkIsNetworkUrl(profilePicture))
+        if (profilePicture.isNotEmpty)
           'profile_photo': await dio.MultipartFile.fromFile(
             profilePicture,
             filename: profilePicture.split(Platform.pathSeparator).last,
@@ -214,11 +213,6 @@ class EditCompanyProfileController extends GetxController {
 
   void setProfilePic(final String imagePath) {
     profilePicture = imagePath;
-    update();
-  }
-
-  void removeCertificate() {
-    profilePicture = '';
     update();
   }
 

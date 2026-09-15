@@ -1,10 +1,16 @@
+import 'dart:io';
+
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:krishi_mart/data/controllers/common_controller.dart';
 import 'package:krishi_mart/gen/assets.gen.dart';
 import 'package:krishi_mart/helpers/app_colors.dart';
 import 'package:krishi_mart/helpers/app_responsive.dart';
+import 'package:krishi_mart/helpers/extensions/list_extension.dart';
+import 'package:krishi_mart/utils/utility.dart';
 import 'package:krishi_mart/view/base/common_appbar.dart';
 import 'package:krishi_mart/view/base/common_button.dart';
 import 'package:krishi_mart/view/base/location_autofill_button.dart';
@@ -54,6 +60,15 @@ class CompleteCompanyProfileScreen extends StatelessWidget {
                     iconAsset: Assets.png.icBasicForm.path,
                     child: Column(
                       children: <Widget>[
+                        Align(
+                          alignment: Alignment.center,
+                          child: _buildProfilePicture(
+                            controller.profilePicture,
+                            (photo) {
+                              controller.setProfilePic(photo);
+                            },
+                          ),
+                        ),
                         CompanyProfileTextField(
                           label: 'Company Name',
                           hintText: 'Enter company name',
@@ -227,6 +242,78 @@ class CompleteCompanyProfileScreen extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildProfilePicture(
+    final String path,
+    final Function(String) onPicTap,
+  ) {
+    return Stack(
+      children: [
+        Container(
+          height: 128,
+          width: 128,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: AppColors.colorB1F0CE, width: 4),
+          ),
+          child: path.isEmpty
+              ? SvgPicture.asset(Assets.svg.icUser)
+              : Utility.checkIsNetworkUrl(path)
+              ? CachedNetworkImage(
+                  imageUrl: path,
+                  imageBuilder: (context, provider) => Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          offset: Offset(0, 4),
+                          color: AppColors.black.withValues(alpha: .1),
+                          blurRadius: 6,
+                          spreadRadius: -4,
+                        ),
+
+                        BoxShadow(
+                          offset: Offset(0, 10),
+                          color: AppColors.black.withValues(alpha: .1),
+                          blurRadius: 15,
+                          spreadRadius: -3,
+                        ),
+                      ],
+                      image: DecorationImage(
+                        image: provider,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) =>
+                      const Icon(Icons.person),
+                )
+              : ClipOval(child: Image.file(File(path), fit: BoxFit.cover)),
+        ),
+        Transform.translate(
+          offset: Offset(90, 90),
+          child: Container(
+            padding: EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: AppColors.themeColor,
+              shape: BoxShape.circle,
+            ),
+            child: GestureDetector(
+              onTap: () async {
+                final List<String> photos = await Utility.getPhotos(
+                  isMultiple: false,
+                );
+                if (photos.isNotNullOrEmpty()) {
+                  onPicTap(photos.first);
+                }
+              },
+              child: Icon(Icons.edit, color: Colors.white, size: 20),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
