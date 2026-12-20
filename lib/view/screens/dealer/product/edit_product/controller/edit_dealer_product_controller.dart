@@ -11,8 +11,8 @@ import 'package:krishi_mart/data/network/api_end_points.dart';
 import 'package:krishi_mart/data/network/connection.dart';
 import 'package:krishi_mart/data/pref_helper/shared_pref_helper.dart';
 import 'package:krishi_mart/data/repository/product_repo.dart';
-import 'package:krishi_mart/utils/message_constant.dart';
 import 'package:krishi_mart/utils/app_enums.dart';
+import 'package:krishi_mart/utils/message_constant.dart';
 import 'package:krishi_mart/utils/utility.dart';
 import 'package:krishi_mart/view/base/custom_snack_bar.dart';
 import 'package:krishi_mart/view/base/loader.dart';
@@ -59,7 +59,9 @@ class EditDealerProductController extends GetxController {
   bool get hasExistingServerReel =>
       (product.reelVideoUrl?.trim().isNotEmpty ?? false) &&
       !hasRemovedExistingReel;
-  String get _updateEndpoint => sharedPref.getUserRole == UserType.dealer.name
+  String get _updateEndpoint =>
+      (sharedPref.getUserRole == UserType.dealer.name ||
+          sharedPref.getUserRole == UserType.employee.name)
       ? Endpoints.updateDealerProduct(product.id ?? 0)
       : updateEndpoint ?? Endpoints.updateCompanyProduct(product.id ?? 0);
 

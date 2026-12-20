@@ -76,7 +76,8 @@ class ProductListController extends GetxController {
   }
 
   void editProduct(final Product product) {
-    if (sharedPref.getUserRole == UserType.dealer.name) {
+    if (sharedPref.getUserRole == UserType.dealer.name ||
+        sharedPref.getUserRole == UserType.employee.name) {
       Get.toNamed(RouteHelper.editDealerProduct, arguments: product);
     } else {
       Get.to(
