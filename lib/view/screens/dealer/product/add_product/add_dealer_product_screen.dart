@@ -68,17 +68,19 @@ class AddDealerProductScreen extends StatelessWidget {
                                   ),
                                   isRequired: true,
                                 ),
-                                Gap(AppResponsive.value(14, tablet: 18)),
-                                CompanyProfileTextField(
-                                  label: 'Company',
-                                  hintText: 'e.g. Syngenta',
-                                  controller: controller.txtCompany,
-                                  textStyle: interW500.copyWith(
-                                    fontSize: 14,
-                                    color: AppColors.color9CA3AF,
+                                if (!controller.isEmployee) ...[
+                                  Gap(AppResponsive.value(14, tablet: 18)),
+                                  CompanyProfileTextField(
+                                    label: 'Company',
+                                    hintText: 'e.g. Syngenta',
+                                    controller: controller.txtCompany,
+                                    textStyle: interW500.copyWith(
+                                      fontSize: 14,
+                                      color: AppColors.color9CA3AF,
+                                    ),
+                                    isRequired: true,
                                   ),
-                                  isRequired: true,
-                                ),
+                                ],
                                 if (controller.selectedProductTab == 1) ...[
                                   Gap(AppResponsive.value(14, tablet: 18)),
                                   CompanyProfileTextField(

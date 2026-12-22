@@ -10,6 +10,7 @@ import 'package:krishi_mart/data/network/api_end_points.dart';
 import 'package:krishi_mart/data/network/connection.dart';
 import 'package:krishi_mart/data/pref_helper/shared_pref_helper.dart';
 import 'package:krishi_mart/data/repository/product_repo.dart';
+import 'package:krishi_mart/utils/app_enums.dart';
 import 'package:krishi_mart/utils/message_constant.dart';
 import 'package:krishi_mart/utils/utility.dart';
 import 'package:krishi_mart/utils/youtube_url_validator.dart';
@@ -54,10 +55,11 @@ class AddDealerProductController extends GetxController {
 
   int selectedProductTab = 0;
 
+  bool get isEmployee => sharedPref.getUserRole == UserType.employee.name;
   bool get isDemoProduct => selectedProductTab == 1;
   bool get hasEnteredProductData =>
       txtProductName.text.trim().isNotEmpty ||
-      txtCompany.text.trim().isNotEmpty ||
+      (!isEmployee && txtCompany.text.trim().isNotEmpty) ||
       txtFarmerName.text.trim().isNotEmpty ||
       txtDescription.text.trim().isNotEmpty ||
       txtDose.text.trim().isNotEmpty ||
@@ -106,7 +108,7 @@ class AddDealerProductController extends GetxController {
 
     try {
       final Map<String, dynamic> params = <String, dynamic>{
-        'company_name': txtCompany.text.trim(),
+        if (!isEmployee) 'company_name': txtCompany.text.trim(),
         'name': txtProductName.text.trim(),
         'category_id': selectedCategory?.id,
         'description': txtDescription.text.trim(),
