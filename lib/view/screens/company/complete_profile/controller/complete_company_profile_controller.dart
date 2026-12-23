@@ -16,8 +16,8 @@ import 'package:krishi_mart/data/services/location_service.dart';
 import 'package:krishi_mart/routes/route_helper.dart';
 import 'package:krishi_mart/utils/message_constant.dart';
 import 'package:krishi_mart/utils/utility.dart';
-import 'package:krishi_mart/view/base/custom_snack_bar.dart';
 import 'package:krishi_mart/view/base/current_location_confirmation_dialog.dart';
+import 'package:krishi_mart/view/base/custom_snack_bar.dart';
 import 'package:krishi_mart/view/base/loader.dart';
 import 'package:krishi_mart/view/base/privacy_consent_dialog.dart';
 
@@ -56,6 +56,8 @@ class CompleteCompanyProfileController extends GetxController {
   bool isAutoFillingLocation = false;
   double? latitude;
   double? longitude;
+
+  String profilePicture = '';
 
   @override
   void onInit() {
@@ -112,6 +114,12 @@ class CompleteCompanyProfileController extends GetxController {
           'license_certificate': await dio.MultipartFile.fromFile(
             certificatePaths,
             filename: certificatePaths.split(Platform.pathSeparator).last,
+          ),
+        if (profilePicture.isNotEmpty &&
+            !Utility.checkIsNetworkUrl(profilePicture))
+          'profile_photo': await dio.MultipartFile.fromFile(
+            profilePicture,
+            filename: profilePicture.split(Platform.pathSeparator).last,
           ),
       };
       for (int index = 0; index < selectedCategories.length; index++) {
@@ -288,6 +296,11 @@ class CompleteCompanyProfileController extends GetxController {
 
   void setLicenseExpireDate(final DateTime date) {
     txtLicenseExpireDate.text = DateFormat('yyyy-MM-dd').format(date);
+  }
+
+  void setProfilePic(final String imagePath) {
+    profilePicture = imagePath;
+    update();
   }
 
   @override

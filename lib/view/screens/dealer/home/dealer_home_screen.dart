@@ -39,11 +39,28 @@ class DealerHomeScreen extends StatelessWidget {
                     return DealerHomeHeader(
                       dealerName:
                           commonController
-                              .userProfileModel
-                              ?.data
-                              ?.profile
-                              ?.shopName ??
-                          '',
+                                  .userProfileModel
+                                  ?.data
+                                  ?.profile
+                                  ?.shopName
+                                  ?.isNotEmpty ==
+                              true
+                          ? commonController
+                                .userProfileModel!
+                                .data!
+                                .profile!
+                                .shopName!
+                          : commonController
+                                    .userProfileModel
+                                    ?.data
+                                    ?.user
+                                    ?.name ??
+                                '',
+                      profileImageUrl: commonController
+                          .userProfileModel
+                          ?.data
+                          ?.user
+                          ?.profilePhotoUrl,
                     );
                   },
                 ),
@@ -55,53 +72,45 @@ class DealerHomeScreen extends StatelessWidget {
                       padding: EdgeInsets.all(
                         AppResponsive.value(16, tablet: 28),
                       ),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: AppResponsive.contentWidth,
-                          minHeight: MediaQuery.sizeOf(context).height,
-                        ),
-                        child: controller.isLoading
-                            ? const Center(child: CircularProgressIndicator())
-                            : controller.hasError
-                            ? Center(
-                                child: TextButton(
-                                  onPressed: controller.loadDashboard,
-                                  child: Text('Retry'.tr),
-                                ),
-                              )
-                            : Column(
-                                children: <Widget>[
-                                  Row(
-                                    children: <Widget>[
-                                      DealerDashboardStatCard(
-                                        value:
-                                            '${controller.dashboard?.totalProducts ?? 0}',
-                                        label: 'Products',
-                                        icon: Assets.svg.icProducts,
-                                        color: AppColors.dashboardStatGreen,
-                                      ),
-                                      const SizedBox(width: 10),
-                                      DealerDashboardStatCard(
-                                        value: '${controller.totalViews}',
-                                        label: 'Views',
-                                        icon: Assets.svg.icViews,
-                                        color: AppColors.dashboardStatOrange,
-                                      ),
-                                    ],
-                                  ),
-                                  if (controller.banners.isNotEmpty) ...[
-                                    Gap(AppResponsive.value(24, tablet: 30)),
-                                    DealerBannerCarousel(
-                                      controller: controller,
+                      child: controller.isLoading
+                          ? const Center(child: CircularProgressIndicator())
+                          : controller.hasError
+                          ? Center(
+                              child: TextButton(
+                                onPressed: controller.loadDashboard,
+                                child: Text('Retry'.tr),
+                              ),
+                            )
+                          : Column(
+                              children: <Widget>[
+                                Row(
+                                  children: <Widget>[
+                                    DealerDashboardStatCard(
+                                      value:
+                                          '${controller.dashboard?.totalProducts ?? 0}',
+                                      label: 'Products',
+                                      icon: Assets.svg.icProducts,
+                                      color: AppColors.dashboardStatGreen,
+                                    ),
+                                    const SizedBox(width: 10),
+                                    DealerDashboardStatCard(
+                                      value: '${controller.totalViews}',
+                                      label: 'Views',
+                                      icon: Assets.svg.icViews,
+                                      color: AppColors.dashboardStatOrange,
                                     ),
                                   ],
-                                  Gap(AppResponsive.value(26, tablet: 32)),
-                                  DealerProductsSection(
-                                    products: controller.recentProducts,
-                                  ),
+                                ),
+                                if (controller.banners.isNotEmpty) ...[
+                                  Gap(AppResponsive.value(24, tablet: 30)),
+                                  DealerBannerCarousel(controller: controller),
                                 ],
-                              ),
-                      ),
+                                Gap(AppResponsive.value(26, tablet: 32)),
+                                DealerProductsSection(
+                                  products: controller.recentProducts,
+                                ),
+                              ],
+                            ),
                     ),
                   ),
                 ),

@@ -250,4 +250,75 @@ final Map<String, String> enUs = <String, String>{
       'For best accuracy, complete your profile while you are at your business location.',
   'Not now': 'Not now',
   'Use Current Location': 'Use Current Location',
+
+  // Employee Role & Registration
+  'Employee': 'Employee',
+  'Agri Employee': 'Agri Employee',
+  'I am an employee and want to manage products':
+      'I am an employee and want to manage products',
+  'iFarm Connect': 'iFarm Connect',
+  'Agri Employee Network': 'Agri Employee Network',
+  'New Registration (Step 1/1)': 'New Registration (Step 1/1)',
+  '100% Details Required': '100% Details Required',
+  'Employee Profile': 'Employee Profile',
+  'Complete profile details for your organization and field account.':
+      'Complete profile details for your organization and field account.',
+  'Upload Profile Photo': 'Upload Profile Photo',
+  'JPG, PNG (Max 5 MB)': 'JPG, PNG (Max 5 MB)',
+  'Only JPG or PNG images are allowed': 'Only JPG or PNG images are allowed',
+  'Profile photo must be 5 MB or smaller':
+      'Profile photo must be 5 MB or smaller',
+  'Primary identity details of the employee':
+      'Primary identity details of the employee',
+  'Employee Name': 'Employee Name',
+  'Enter employee full name': 'Enter employee full name',
+  'Search or select company': 'Search or select company',
+  'Designation': 'Designation',
+  'Select designation': 'Select designation',
+  'Enter designation': 'Enter designation',
+  'Email Address': 'Email Address',
+  'name@company.com': 'name@company.com',
+  'Email cannot be empty': 'Email cannot be empty',
+  'An account verification link will be sent to this email.':
+      'An account verification link will be sent to this email.',
+  'Sales Executive': 'Sales Executive',
+  'Field Officer': 'Field Officer',
+  'Area Manager': 'Area Manager',
+  'Regional Manager': 'Regional Manager',
+  'Agronomist': 'Agronomist',
+  'Marketing Executive': 'Marketing Executive',
+  'Territory Manager': 'Territory Manager',
+  'Branch Manager': 'Branch Manager',
+  'Other': 'Other',
+  'Field work area and address': 'Field work area and address',
+  'Taluka': 'Taluka',
+  'Select taluka': 'Select taluka',
+  'Enter village name': 'Enter village name',
+  'Enter full street, house no., society or office address':
+      'Enter full street, house no., society or office address',
+  'Referral Information': 'Referral Information',
+  'Were you referred by someone?': 'Were you referred by someone?',
+  'Optional': 'Optional',
+  'Referral Name': 'Referral Name',
+  'Name of the referring person': 'Name of the referring person',
+  'Enter mobile number': 'Enter mobile number',
+  'Please enter a valid 10-digit mobile number':
+      'Please enter a valid 10-digit mobile number',
+  'Your profile will be automatically activated after company admin verification. Entering accurate information is mandatory.':
+      'Your profile will be automatically activated after company admin verification. Entering accurate information is mandatory.',
+  'Submit Profile': 'Submit Profile',
+  'For registration assistance, contact:':
+      'For registration assistance, contact:',
+  'Registration Support': 'Registration Support',
+  'Call Helpline': 'Call Helpline',
+  'Email Support': 'Email Support',
+  'Unable to place call': 'Unable to place call',
+  'Edit Profile': 'Edit Profile',
+  'Edit Employee Profile': 'Edit Employee Profile',
+  'Update your employee profile details.':
+      'Update your employee profile details.',
+  'Update Profile': 'Update Profile',
+  'Employee profile updated successfully':
+      'Employee profile updated successfully',
+  'For profile assistance, contact:': 'For profile assistance, contact:',
 };

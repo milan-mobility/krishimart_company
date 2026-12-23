@@ -65,10 +65,15 @@ class ProfileController extends GetxController {
   String get displayName => sharedPref.getUserInfo?.name ?? 'KrishiMart'.tr;
 
   String get businessType {
-    final String role = sharedPref.getUserInfo?.role ?? sharedPref.getUserRole;
-    return role.toLowerCase() == 'dealer'
-        ? 'Agro Dealer'.tr
-        : 'Agro Company'.tr;
+    final String role = (sharedPref.getUserInfo?.role ?? sharedPref.getUserRole)
+        .toLowerCase();
+    if (role == 'dealer') {
+      return 'Agro Dealer'.tr;
+    }
+    if (role == 'employee') {
+      return 'Agri Employee'.tr;
+    }
+    return 'Agro Company'.tr;
   }
 
   String get selectedLanguageCode => sharedPref.getLanguageCode;

@@ -1,16 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:krishi_mart/data/network/api_end_points.dart';
 import 'package:krishi_mart/helpers/app_colors.dart';
 import 'package:krishi_mart/helpers/app_responsive.dart';
 import 'package:krishi_mart/helpers/styles.dart';
 import 'package:krishi_mart/routes/route_helper.dart';
-
-const String _privacyPolicyUrl =
-    'https://oneupapps.oneupitsolution.com/onegameplus/privacy-policy.html';
-
-const String _termsAndConditions =
-    'https://oneupapps.oneupitsolution.com/onegameplus/terms-of-use.html';
 
 Future<T?> showPrivacyConsentDialog<T>({required VoidCallback onAccepted}) {
   return Get.dialog<T>(
@@ -98,7 +93,7 @@ class PrivacyConsentDialog extends StatelessWidget {
                     label: 'Privacy Policy'.tr,
                     onTap: () => _openDocument(
                       title: 'Privacy Policy'.tr,
-                      url: _privacyPolicyUrl,
+                      url: Endpoints.privacyPolicy,
                     ),
                   ),
                 ),
@@ -107,8 +102,8 @@ class PrivacyConsentDialog extends StatelessWidget {
                   child: _DialogActionButton(
                     label: 'Terms & Condition'.tr,
                     onTap: () => _openDocument(
-                      title: 'Terms of service'.tr,
-                      url: _termsAndConditions,
+                      title: 'Terms & Condition'.tr,
+                      url: Endpoints.termsAndConditions,
                     ),
                   ),
                 ),

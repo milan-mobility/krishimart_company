@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -9,9 +10,14 @@ import 'package:krishi_mart/routes/route_helper.dart';
 import 'package:krishi_mart/view/screens/notification/controller/notification_controller.dart';
 
 class DealerHomeHeader extends StatelessWidget {
-  const DealerHomeHeader({required this.dealerName, super.key});
+  const DealerHomeHeader({
+    required this.dealerName,
+    required this.profileImageUrl,
+    super.key,
+  });
 
   final String dealerName;
+  final String? profileImageUrl;
 
   @override
   Widget build(final BuildContext context) {
@@ -36,15 +42,32 @@ class DealerHomeHeader extends StatelessWidget {
                 CircleAvatar(
                   radius: AppResponsive.value(21, tablet: 25),
                   backgroundColor: AppColors.white.withValues(alpha: .2),
-                  child: ClipOval(
-                    child: SvgPicture.asset(
-                      Assets.svg.icUser,
-                      colorFilter: const ColorFilter.mode(
-                        AppColors.white,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                  ),
+                  child: profileImageUrl?.trim().isNotEmpty == true
+                      ? ClipOval(
+                          child: CachedNetworkImage(
+                            imageUrl: profileImageUrl!,
+                            width: AppResponsive.value(42, tablet: 50),
+                            height: AppResponsive.value(42, tablet: 50),
+                            fit: BoxFit.cover,
+                            errorWidget: (context, url, error) =>
+                                SvgPicture.asset(
+                                  Assets.svg.icUser,
+                                  colorFilter: const ColorFilter.mode(
+                                    AppColors.white,
+                                    BlendMode.srcIn,
+                                  ),
+                                ),
+                          ),
+                        )
+                      : ClipOval(
+                          child: SvgPicture.asset(
+                            Assets.svg.icUser,
+                            colorFilter: const ColorFilter.mode(
+                              AppColors.white,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ),
                 ),
                 SizedBox(width: AppResponsive.value(10, tablet: 14)),
                 Expanded(

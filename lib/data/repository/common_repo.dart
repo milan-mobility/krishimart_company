@@ -136,4 +136,20 @@ class CommonRepo {
       rethrow;
     }
   }
+
+  Future<UserProfileModel> getEmployeeData() async {
+    try {
+      final Response<dynamic> response = await _dioClient.get(
+        Endpoints.getEmployeeProfile,
+      );
+
+      return UserProfileModel.fromJson(response.data);
+    } on DioException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
 }

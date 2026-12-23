@@ -66,6 +66,10 @@ class Endpoints {
     return '${api}dealer/products/$productId';
   }
 
+  //Employee
+  static const String saveEmployeeProfile = '${api}employee/profile';
+  static const String getEmployeeProfile = '${api}employee/profile';
+
   //Common
   static const String getStates = '${api}masters/states';
 

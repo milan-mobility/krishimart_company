@@ -42,123 +42,116 @@ class AddProductScreen extends StatelessWidget {
                 AppResponsive.value(16, tablet: 28),
                 AppResponsive.value(98, tablet: 116),
               ),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: AppResponsive.contentWidth,
-                ),
-                child: Form(
-                  key: controller.formKey,
-                  child: Column(
-                    children: <Widget>[
-                      ProductFormCard(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text('Add Product'.tr, style: productFormTitle),
-                            Gap(AppResponsive.value(20, tablet: 24)),
-                            CompanyProfileTextField(
-                              label: 'Product Name',
-                              hintText: 'e.g. Ampigo 150 ZC',
-                              controller: controller.txtProductName,
-                              textCapitalization: TextCapitalization.words,
-                              textStyle: interW500.copyWith(
-                                fontSize: 14,
-                                color: AppColors.color9CA3AF,
-                              ),
-                              isRequired: true,
+              child: Form(
+                key: controller.formKey,
+                child: Column(
+                  children: <Widget>[
+                    ProductFormCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text('Add Product'.tr, style: productFormTitle),
+                          Gap(AppResponsive.value(20, tablet: 24)),
+                          CompanyProfileTextField(
+                            label: 'Product Name',
+                            hintText: 'e.g. Ampigo 150 ZC',
+                            controller: controller.txtProductName,
+                            textCapitalization: TextCapitalization.words,
+                            textStyle: interW500.copyWith(
+                              fontSize: 14,
+                              color: AppColors.color9CA3AF,
                             ),
-                            Gap(AppResponsive.value(14, tablet: 18)),
-                            CompanyProfileTextField(
-                              label: 'Company',
-                              hintText: 'e.g. Syngenta',
-                              textCapitalization: TextCapitalization.words,
-                              controller: controller.txtCompany,
-                              readOnly: true,
-                              textStyle: interW500.copyWith(
-                                fontSize: 14,
-                                color: AppColors.color9CA3AF,
-                              ),
-                              isRequired: true,
+                            isRequired: true,
+                          ),
+                          Gap(AppResponsive.value(14, tablet: 18)),
+                          CompanyProfileTextField(
+                            label: 'Company',
+                            hintText: 'e.g. Syngenta',
+                            textCapitalization: TextCapitalization.words,
+                            controller: controller.txtCompany,
+                            readOnly: true,
+                            textStyle: interW500.copyWith(
+                              fontSize: 14,
+                              color: AppColors.color9CA3AF,
                             ),
-                            Gap(AppResponsive.value(14, tablet: 18)),
-                            ProductDropdownField(
-                              label: 'Category',
-                              hintText: 'Select category',
-                              items: controller.commonController.categories,
-                              selectedItem: controller.selectedCategory,
-                              itemAsString: (final item) => item.name ?? '',
-                              onChanged: controller.selectCategory,
+                            isRequired: true,
+                          ),
+                          Gap(AppResponsive.value(14, tablet: 18)),
+                          ProductDropdownField(
+                            label: 'Category',
+                            hintText: 'Select category',
+                            items: controller.commonController.categories,
+                            selectedItem: controller.selectedCategory,
+                            itemAsString: (final item) => item.name ?? '',
+                            onChanged: controller.selectCategory,
+                          ),
+                          Gap(AppResponsive.value(14, tablet: 18)),
+                          CompanyProfileTextField(
+                            label: 'Description',
+                            hintText: 'Product details...',
+                            controller: controller.txtDescription,
+                            textStyle: interW500.copyWith(
+                              fontSize: 14,
+                              color: AppColors.color9CA3AF,
                             ),
-                            Gap(AppResponsive.value(14, tablet: 18)),
-                            CompanyProfileTextField(
-                              label: 'Description',
-                              hintText: 'Product details...',
-                              controller: controller.txtDescription,
-                              textStyle: interW500.copyWith(
-                                fontSize: 14,
-                                color: AppColors.color9CA3AF,
-                              ),
-                              maxLines: 3,
-                              isRequired: true,
+                            maxLines: 3,
+                            isRequired: true,
+                          ),
+                          Gap(AppResponsive.value(14, tablet: 18)),
+                          CompanyProfileTextField(
+                            label: 'Dose',
+                            hintText: 'e.g. 80ml/acre',
+                            controller: controller.txtDose,
+                            textStyle: interW500.copyWith(
+                              fontSize: 14,
+                              color: AppColors.color9CA3AF,
                             ),
+                            isRequired: true,
+                          ),
+                          Gap(AppResponsive.value(14, tablet: 18)),
+                          ProductCropSelector(
+                            crops: controller.commonController.crops,
+                            selectedCrops: controller.selectedCrops,
+                            onChanged: controller.selectCrops,
+                          ),
+                          Gap(AppResponsive.value(14, tablet: 18)),
+                          ProductPhotoUpload(
+                            onPhotoSelect: controller.selectPhotos,
+                          ),
+                          if (controller.photoPaths.isNotEmpty) ...[
                             Gap(AppResponsive.value(14, tablet: 18)),
-                            CompanyProfileTextField(
-                              label: 'Dose',
-                              hintText: 'e.g. 80ml/acre',
-                              controller: controller.txtDose,
-                              textStyle: interW500.copyWith(
-                                fontSize: 14,
-                                color: AppColors.color9CA3AF,
-                              ),
-                              isRequired: true,
+                            ProductImageGrid(
+                              imagePaths: controller.photoPaths,
+                              onRemove: controller.removePhotoAt,
                             ),
-                            Gap(AppResponsive.value(14, tablet: 18)),
-                            ProductCropSelector(
-                              crops: controller.commonController.crops,
-                              selectedCrops: controller.selectedCrops,
-                              onChanged: controller.selectCrops,
-                            ),
-                            Gap(AppResponsive.value(14, tablet: 18)),
-                            ProductPhotoUpload(
-                              onPhotoSelect: controller.selectPhotos,
-                            ),
-                            if (controller.photoPaths.isNotEmpty) ...[
-                              Gap(AppResponsive.value(14, tablet: 18)),
-                              ProductImageGrid(
-                                imagePaths: controller.photoPaths,
-                                onRemove: controller.removePhotoAt,
-                              ),
-                            ],
-                            Gap(AppResponsive.value(14, tablet: 18)),
-                            CompanyProfileTextField(
-                              label: 'YouTube Video Link',
-                              hintText: 'https://youtube.com/...',
-                              controller: controller.txtYoutubeLink,
-                              keyboardType: TextInputType.url,
-                              onChanged: controller.onYoutubeLinkChanged,
-                              additionalValidator: (final String? value) =>
-                                  YouTubeUrlValidator.isValidOrEmpty(
-                                    value ?? '',
-                                  )
-                                  ? null
-                                  : 'Enter a valid YouTube video link'.tr,
-                              textStyle: interW500.copyWith(
-                                fontSize: 14,
-                                color: AppColors.color9CA3AF,
-                              ),
-                            ),
-                            if (controller.youtubeVideoId
-                                case final String videoId) ...[
-                              Gap(AppResponsive.value(14, tablet: 18)),
-                              YouTubeVideoPreview(videoId: videoId),
-                            ],
-                            Gap(AppResponsive.value(14, tablet: 18)),
-                            ProductReelUpload(controller: controller),
                           ],
-                        ),
+                          Gap(AppResponsive.value(14, tablet: 18)),
+                          CompanyProfileTextField(
+                            label: 'YouTube Video Link',
+                            hintText: 'https://youtube.com/...',
+                            controller: controller.txtYoutubeLink,
+                            keyboardType: TextInputType.url,
+                            onChanged: controller.onYoutubeLinkChanged,
+                            additionalValidator: (final String? value) =>
+                                YouTubeUrlValidator.isValidOrEmpty(value ?? '')
+                                ? null
+                                : 'Enter a valid YouTube video link'.tr,
+                            textStyle: interW500.copyWith(
+                              fontSize: 14,
+                              color: AppColors.color9CA3AF,
+                            ),
+                          ),
+                          if (controller.youtubeVideoId
+                              case final String videoId) ...[
+                            Gap(AppResponsive.value(14, tablet: 18)),
+                            YouTubeVideoPreview(videoId: videoId),
+                          ],
+                          Gap(AppResponsive.value(14, tablet: 18)),
+                          ProductReelUpload(controller: controller),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

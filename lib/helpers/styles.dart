@@ -254,4 +254,111 @@ abstract final class Styles {
     fontSize: AppResponsive.font(12),
     color: AppColors.white,
   );
+
+  static TextStyle get employeeAppBarTitle => interW700.copyWith(
+    fontSize: AppResponsive.font(19),
+    color: AppColors.employeePrimaryButton,
+  );
+
+  static TextStyle get employeeAppBarSubtitle => interW500.copyWith(
+    fontSize: AppResponsive.font(12),
+    color: AppColors.color404943,
+  );
+
+  static TextStyle get employeeBadgeText => interW600.copyWith(
+    fontSize: AppResponsive.font(11),
+    color: AppColors.employeePrimaryButton,
+  );
+
+  static TextStyle get employeeRequiredMeta => interW500.copyWith(
+    fontSize: AppResponsive.font(11),
+    color: AppColors.roleSubtitle,
+  );
+
+  static TextStyle get employeePageTitle => interW700.copyWith(
+    fontSize: AppResponsive.font(24),
+    color: AppColors.color191C1C,
+  );
+
+  static TextStyle get employeePageSubtitle => interW400.copyWith(
+    fontSize: AppResponsive.font(13),
+    color: AppColors.roleSubtitle,
+    height: 1.4,
+  );
+
+  static TextStyle get employeePhotoTitle => interW700.copyWith(
+    fontSize: AppResponsive.font(13),
+    color: AppColors.employeePrimaryButton,
+  );
+
+  static TextStyle get employeePhotoSubtitle => interW400.copyWith(
+    fontSize: AppResponsive.font(11),
+    color: AppColors.roleSubtitle,
+  );
+
+  static TextStyle get employeeSectionTitle => interW700.copyWith(
+    fontSize: AppResponsive.font(16),
+    color: AppColors.color191C1C,
+  );
+
+  static TextStyle get employeeSectionSubtitle => interW400.copyWith(
+    fontSize: AppResponsive.font(12),
+    color: AppColors.roleSubtitle,
+  );
+
+  static TextStyle get employeeFieldLabel => interW600.copyWith(
+    fontSize: AppResponsive.font(12),
+    color: AppColors.color191C1C,
+  );
+
+  static TextStyle get employeeFieldInput => interW400.copyWith(
+    fontSize: AppResponsive.font(14),
+    color: AppColors.color191C1C,
+  );
+
+  static TextStyle get employeeFieldHint => interW400.copyWith(
+    fontSize: AppResponsive.font(13),
+    color: AppColors.formHint,
+  );
+
+  static TextStyle get employeeFieldHelper => interW400.copyWith(
+    fontSize: AppResponsive.font(11),
+    color: AppColors.roleSubtitle,
+  );
+
+  static TextStyle get employeeOptionalBadge => interW500.copyWith(
+    fontSize: AppResponsive.font(11),
+    color: AppColors.roleSubtitle,
+  );
+
+  static TextStyle get employeeInfoBannerText => interW400.copyWith(
+    fontSize: AppResponsive.font(12),
+    color: AppColors.color404943,
+    height: 1.4,
+  );
+
+  static TextStyle get employeeSubmitButton => interW700.copyWith(
+    fontSize: AppResponsive.font(16),
+    color: AppColors.white,
+  );
+
+  static TextStyle get employeeFooterText => interW400.copyWith(
+    fontSize: AppResponsive.font(12),
+    color: AppColors.roleSubtitle,
+  );
+
+  static TextStyle get employeeFooterPhone => interW700.copyWith(
+    fontSize: AppResponsive.font(12),
+    color: AppColors.employeePrimaryButton,
+  );
+
+  static TextStyle get employeePhonePrefix => interW600.copyWith(
+    fontSize: AppResponsive.font(13),
+    color: AppColors.color191C1C,
+  );
+
+  static TextStyle get employeeDropdownItem => interW500.copyWith(
+    fontSize: AppResponsive.font(14),
+    color: AppColors.color191C1C,
+  );
 }

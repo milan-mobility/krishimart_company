@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:krishi_mart/data/controllers/common_controller.dart';
 import 'package:krishi_mart/helpers/app_colors.dart';
 import 'package:krishi_mart/helpers/app_responsive.dart';
 import 'package:krishi_mart/view/base/bottom_navigation_bar.dart';
@@ -28,7 +29,18 @@ class CompanyHomeScreen extends StatelessWidget {
           builder: (final CompanyHomeController controller) {
             return Column(
               children: <Widget>[
-                DealerHomeHeader(dealerName: controller.companyName),
+                GetBuilder<CommonController>(
+                  builder: (final CommonController commonController) {
+                    return DealerHomeHeader(
+                      dealerName: controller.companyName,
+                      profileImageUrl: commonController
+                          .userProfileModel
+                          ?.data
+                          ?.user
+                          ?.profilePhotoUrl,
+                    );
+                  },
+                ),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: controller.getCompanyDashboard,
@@ -37,13 +49,7 @@ class CompanyHomeScreen extends StatelessWidget {
                       padding: EdgeInsets.all(
                         AppResponsive.value(16, tablet: 28),
                       ),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: AppResponsive.contentWidth,
-                          minHeight: MediaQuery.sizeOf(context).height,
-                        ),
-                        child: CompanyDashboardContent(controller: controller),
-                      ),
+                      child: CompanyDashboardContent(controller: controller),
                     ),
                   ),
                 ),

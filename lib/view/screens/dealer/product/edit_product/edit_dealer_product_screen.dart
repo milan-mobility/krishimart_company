@@ -15,8 +15,8 @@ import 'package:krishi_mart/view/screens/dealer/complete_dealer/widgets/dealer_p
 import 'package:krishi_mart/view/screens/dealer/product/add_product/widgets/dealer_product_crop_selector.dart';
 import 'package:krishi_mart/view/screens/dealer/product/add_product/widgets/dealer_product_image_grid.dart';
 import 'package:krishi_mart/view/screens/dealer/product/edit_product/controller/edit_dealer_product_controller.dart';
-import 'package:krishi_mart/view/screens/dealer/product/edit_product/widgets/existing_product_image_grid.dart';
 import 'package:krishi_mart/view/screens/dealer/product/edit_product/widgets/edit_product_reel_upload.dart';
+import 'package:krishi_mart/view/screens/dealer/product/edit_product/widgets/existing_product_image_grid.dart';
 
 class EditDealerProductScreen extends StatelessWidget {
   const EditDealerProductScreen({
@@ -59,13 +59,15 @@ class EditDealerProductScreen extends StatelessWidget {
                     controller: controller.txtProductName,
                     isRequired: true,
                   ),
-                  Gap(AppResponsive.value(14)),
-                  CompanyProfileTextField(
-                    label: 'Company',
-                    hintText: 'e.g. Syngenta',
-                    controller: controller.txtCompany,
-                    isRequired: true,
-                  ),
+                  if (!controller.isEmployee) ...<Widget>[
+                    Gap(AppResponsive.value(14)),
+                    CompanyProfileTextField(
+                      label: 'Company',
+                      hintText: 'e.g. Syngenta',
+                      controller: controller.txtCompany,
+                      isRequired: true,
+                    ),
+                  ],
                   if (controller.isDemoProduct) ...<Widget>[
                     Gap(AppResponsive.value(14)),
                     CompanyProfileTextField(

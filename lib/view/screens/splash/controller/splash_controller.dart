@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:krishi_mart/data/controllers/common_controller.dart';
 import 'package:krishi_mart/data/pref_helper/shared_pref_helper.dart';
+import 'package:krishi_mart/helpers/notification/notification_service.dart';
 import 'package:krishi_mart/routes/route_helper.dart';
 import 'package:krishi_mart/utils/app_enums.dart';
 
@@ -42,6 +43,8 @@ class SplashController extends GetxController {
       } else {
         if (sharedPref.getUserRole == UserType.company.name) {
           Get.offAllNamed(RouteHelper.completeCompanyProfile);
+        } else if (sharedPref.getUserRole == UserType.employee.name) {
+          Get.offAllNamed(RouteHelper.completeEmployeeProfile);
         } else {
           Get.offAllNamed(RouteHelper.completeDealerProfile);
         }
@@ -49,5 +52,9 @@ class SplashController extends GetxController {
     } else {
       Get.offAllNamed(RouteHelper.userRole);
     }
+
+    // A notification tap can be received before the splash destination exists.
+    // Release it only after the app's initial route has been selected.
+    NotificationService().markInitialNavigationReady();
   }
 }
