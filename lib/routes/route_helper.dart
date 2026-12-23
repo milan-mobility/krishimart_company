@@ -11,6 +11,10 @@ import 'package:krishi_mart/view/screens/dealer/edit_dealer/edit_dealer_profile_
 import 'package:krishi_mart/view/screens/dealer/home/dealer_home_screen.dart';
 import 'package:krishi_mart/view/screens/dealer/product/add_product/add_dealer_product_screen.dart';
 import 'package:krishi_mart/view/screens/dealer/product/edit_product/edit_dealer_product_screen.dart';
+import 'package:krishi_mart/view/screens/employee/complete_employee/binding/complete_employee_profile_binding.dart';
+import 'package:krishi_mart/view/screens/employee/complete_employee/complete_employee_profile_screen.dart';
+import 'package:krishi_mart/view/screens/employee/edit_employee/binding/edit_employee_profile_binding.dart';
+import 'package:krishi_mart/view/screens/employee/edit_employee/edit_employee_profile_screen.dart';
 import 'package:krishi_mart/view/screens/login/login_screen.dart';
 import 'package:krishi_mart/view/screens/notification/binding/notification_binding.dart';
 import 'package:krishi_mart/view/screens/notification/notification_screen.dart';
@@ -31,6 +35,8 @@ class RouteHelper {
   static const String addProduct = '/addProduct';
   static const String productList = '/product-list';
   static const String completeDealerProfile = '/completeDealerProfile';
+  static const String completeEmployeeProfile = '/completeEmployeeProfile';
+  static const String editEmployeeProfile = '/editEmployeeProfile';
   static const String dealerHome = '/dealer-home';
   static const String companyHomeScreen = '/companyHomeScreen';
   static const String addDealerProduct = '/addDealerProduct';
@@ -65,6 +71,16 @@ class RouteHelper {
     GetPage<dynamic>(
       name: completeDealerProfile,
       page: () => getRoute(const CompleteDealerProfileScreen()),
+    ),
+    GetPage<dynamic>(
+      name: completeEmployeeProfile,
+      page: () => getRoute(const CompleteEmployeeProfileScreen()),
+      binding: CompleteEmployeeProfileBinding(),
+    ),
+    GetPage<dynamic>(
+      name: editEmployeeProfile,
+      page: () => getRoute(const EditEmployeeProfileScreen()),
+      binding: EditEmployeeProfileBinding(),
     ),
     GetPage<dynamic>(
       name: dealerHome,

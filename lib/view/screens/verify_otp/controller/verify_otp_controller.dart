@@ -108,6 +108,8 @@ class VerifyOtpController extends GetxController {
         } else {
           if (sharedPref.getUserRole == UserType.company.name) {
             Get.offAllNamed(RouteHelper.completeCompanyProfile);
+          } else if (sharedPref.getUserRole == UserType.employee.name) {
+            Get.offAllNamed(RouteHelper.completeEmployeeProfile);
           } else {
             Get.offAllNamed(RouteHelper.completeDealerProfile);
           }

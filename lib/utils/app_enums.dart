@@ -1,6 +1,6 @@
 enum FromScreen { signup, login, passcode, forgot }
 
-enum UserType { farmer, dealer, company }
+enum UserType { farmer, dealer, company, employee }
 
 enum AppLanguage {
   english('English', 'en'),

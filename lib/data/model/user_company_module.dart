@@ -122,6 +122,7 @@ class Profile {
   String? licenseCertificateUrl;
   String? shopName;
   String? ownerName;
+  String? designation;
   Taluka? taluka;
   Village? village;
   List<String>? licenseDocumentUrls;
@@ -157,6 +158,7 @@ class Profile {
     this.logo,
     this.shopName,
     this.ownerName,
+    this.designation,
     this.licenseCertificate,
     this.licenseStartDate,
     this.licenseEndDate,
@@ -217,6 +219,7 @@ class Profile {
     postalCode = json['postal_code'];
     shopName = json['shop_name'];
     ownerName = json['owner_name'];
+    designation = json['designation'];
     state = json['state'] != null ? State.fromJson(json['state']) : null;
     district = json['district'] != null
         ? District.fromJson(json['district'])
@@ -265,6 +268,7 @@ class Profile {
     data['logo'] = logo;
     data['shop_name'] = shopName;
     data['owner_name'] = ownerName;
+    data['designation'] = designation;
     data['license_certificate'] = licenseCertificate;
     data['license_start_date'] = licenseStartDate;
     data['license_end_date'] = licenseEndDate;

@@ -63,11 +63,12 @@ class SplashScreen extends StatelessWidget {
                 ),
                 Gap(AppResponsive.value(20, tablet: 70)),
                 Text(
-                  'Advick Data Analytics Lab',
+                  'Powered by\n Advick AgVenture pvt. ltd.',
                   style: interW500.copyWith(
                     fontSize: 14,
                     color: AppColors.color717973,
                   ),
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),

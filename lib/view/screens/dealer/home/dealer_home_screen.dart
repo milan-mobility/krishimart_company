@@ -39,11 +39,23 @@ class DealerHomeScreen extends StatelessWidget {
                     return DealerHomeHeader(
                       dealerName:
                           commonController
-                              .userProfileModel
-                              ?.data
-                              ?.profile
-                              ?.shopName ??
-                          '',
+                                  .userProfileModel
+                                  ?.data
+                                  ?.profile
+                                  ?.shopName
+                                  ?.isNotEmpty ==
+                              true
+                          ? commonController
+                                .userProfileModel!
+                                .data!
+                                .profile!
+                                .shopName!
+                          : commonController
+                                    .userProfileModel
+                                    ?.data
+                                    ?.user
+                                    ?.name ??
+                                '',
                       profileImageUrl: commonController
                           .userProfileModel
                           ?.data

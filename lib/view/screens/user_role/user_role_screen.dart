@@ -77,6 +77,18 @@ class UserRoleScreen extends StatelessWidget {
                               onTap: () =>
                                   controller.selectRole(UserType.dealer),
                             ),
+                            Gap(AppResponsive.value(22, tablet: 28)),
+                            RoleOptionCard(
+                              title: 'Employee',
+                              description:
+                                  'I am an employee and want to manage products',
+                              iconData: Icons.badge_outlined,
+                              color: AppColors.roleEmployee,
+                              iconBackgroundColor:
+                                  AppColors.roleEmployeeIconBackground,
+                              onTap: () =>
+                                  controller.selectRole(UserType.employee),
+                            ),
                             Gap(AppResponsive.value(44, tablet: 56)),
                             const RoleBenefitsSection(),
                           ],

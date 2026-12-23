@@ -6,6 +6,7 @@ import 'package:krishi_mart/data/model/id_name_model.dart';
 import 'package:krishi_mart/data/model/user_company_module.dart';
 import 'package:krishi_mart/data/pref_helper/shared_pref_helper.dart';
 import 'package:krishi_mart/data/repository/common_repo.dart';
+import 'package:krishi_mart/utils/app_enums.dart';
 import 'package:krishi_mart/utils/utility.dart';
 
 class CommonController extends GetxController implements GetxService {
@@ -174,8 +175,27 @@ class CommonController extends GetxController implements GetxService {
   }
 
   Future<void> getDealerData() async {
+    if (sharedPref.getUserRole == UserType.employee.name) {
+      await getEmployeeData();
+      return;
+    }
     try {
       userProfileModel = await commonRepo.getDealerData();
+      update();
+    } on DioException catch (error) {
+      Utility.showAPIError(error);
+    } catch (error) {
+      debugPrint('EXCEPTION=>${error.toString()}');
+    }
+  }
+
+  Future<void> getEmployeeData() async {
+    try {
+      userProfileModel = await commonRepo.getEmployeeData();
+      final User? user = userProfileModel?.data?.user;
+      if (user != null) {
+        await sharedPref.saveUserInfo(user);
+      }
       update();
     } on DioException catch (error) {
       Utility.showAPIError(error);

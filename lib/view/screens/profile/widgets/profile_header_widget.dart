@@ -76,11 +76,23 @@ class ProfileHeaderWidget extends StatelessWidget {
                                         '')
                                     .companyInitials()
                               : (commonController
-                                            .userProfileModel
-                                            ?.data
-                                            ?.profile
-                                            ?.shopName ??
-                                        '')
+                                                .userProfileModel
+                                                ?.data
+                                                ?.profile
+                                                ?.shopName
+                                                ?.isNotEmpty ==
+                                            true
+                                        ? commonController
+                                              .userProfileModel!
+                                              .data!
+                                              .profile!
+                                              .shopName!
+                                        : commonController
+                                                  .userProfileModel
+                                                  ?.data
+                                                  ?.user
+                                                  ?.name ??
+                                              '')
                                     .companyInitials(),
                           style: TextStyle(
                             color: AppColors.themeColor,
@@ -107,7 +119,19 @@ class ProfileHeaderWidget extends StatelessWidget {
                                     .userProfileModel
                                     ?.data
                                     ?.profile
-                                    ?.shopName ??
+                                    ?.shopName
+                                    ?.isNotEmpty ==
+                                true
+                          ? commonController
+                                .userProfileModel!
+                                .data!
+                                .profile!
+                                .shopName!
+                          : commonController
+                                    .userProfileModel
+                                    ?.data
+                                    ?.user
+                                    ?.name ??
                                 '',
                       style: profileName,
                     ),
@@ -151,9 +175,12 @@ class ProfileHeaderWidget extends StatelessWidget {
               Gap(5),
               InkWell(
                 onTap: () {
-                  if (Get.find<SharedPreferenceHelper>().getUserRole ==
-                      UserType.company.name) {
+                  final String currentRole =
+                      Get.find<SharedPreferenceHelper>().getUserRole;
+                  if (currentRole == UserType.company.name) {
                     Get.toNamed(RouteHelper.editCompanyProfile);
+                  } else if (currentRole == UserType.employee.name) {
+                    Get.toNamed(RouteHelper.editEmployeeProfile);
                   } else {
                     Get.toNamed(RouteHelper.editDealerProfile);
                   }

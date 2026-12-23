@@ -10,16 +10,18 @@ class RoleOptionCard extends StatelessWidget {
   const RoleOptionCard({
     required this.title,
     required this.description,
-    required this.iconAsset,
+    this.iconAsset,
+    this.iconData,
     required this.color,
     required this.iconBackgroundColor,
     required this.onTap,
     super.key,
-  });
+  }) : assert(iconAsset != null || iconData != null);
 
   final String title;
   final String description;
-  final String iconAsset;
+  final String? iconAsset;
+  final IconData? iconData;
   final Color color;
   final Color iconBackgroundColor;
   final VoidCallback onTap;
@@ -35,7 +37,7 @@ class RoleOptionCard extends StatelessWidget {
         ),
         padding: EdgeInsets.all(AppResponsive.value(12, tablet: 16)),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(
             AppResponsive.value(20, tablet: 26),
           ),
@@ -59,7 +61,13 @@ class RoleOptionCard extends StatelessWidget {
                   AppResponsive.value(16, tablet: 20),
                 ),
               ),
-              child: Image.asset(iconAsset, fit: BoxFit.contain),
+              child: iconAsset != null
+                  ? Image.asset(iconAsset!, fit: BoxFit.contain)
+                  : Icon(
+                      iconData,
+                      color: color,
+                      size: AppResponsive.value(36, tablet: 42),
+                    ),
             ),
             SizedBox(width: AppResponsive.value(16, tablet: 20)),
             Expanded(

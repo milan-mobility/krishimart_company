@@ -52,4 +52,17 @@ class AppColors {
   static const Color color262626 = Color(0xFF262626);
   static const Color color797979 = Color(0xFF797979);
   static const Color homeBannerStart = Color(0xFF104C38);
+  static const Color roleEmployee = Color(0xFF1D4ED8);
+  static const Color roleEmployeeIconBackground = Color(0xFFEFF6FF);
+  static const Color employeePageBackground = Color(0xFFF6F8FA);
+  static const Color employeePrimaryButton = Color(0xFF0A6C3C);
+  static const Color employeeBadgeBackground = Color(0xFFE2F5EA);
+  static const Color employeeAvatarBackground = Color(0xFFEBF0F5);
+  static const Color employeeAvatarBorder = Color(0xFFBCC7D3);
+  static const Color employeeAvatarIcon = Color(0xFF6B7C8F);
+  static const Color employeeOptionalBg = Color(0xFFF3F4F6);
+  static const Color employeeInfoBannerBg = Color(0xFFF1F5F9);
+  static const Color employeeInfoBannerBorder = Color(0xFFE2E8F0);
+  static const Color employeePhonePrefixBg = Color(0xFFF4F6F9);
+  static const Color employeeIconMuted = Color(0xFF64748B);
 }
