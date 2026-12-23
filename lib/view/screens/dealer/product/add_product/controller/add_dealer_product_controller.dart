@@ -107,8 +107,12 @@ class AddDealerProductController extends GetxController {
     }
 
     try {
+      final String? companyName = isEmployee
+          ? await _resolveEmployeeCompanyName()
+          : txtCompany.text.trim();
       final Map<String, dynamic> params = <String, dynamic>{
-        if (!isEmployee) 'company_name': txtCompany.text.trim(),
+        if (companyName != null && companyName.isNotEmpty)
+          'company_name': companyName,
         'name': txtProductName.text.trim(),
         'category_id': selectedCategory?.id,
         'description': txtDescription.text.trim(),
@@ -158,6 +162,28 @@ class AddDealerProductController extends GetxController {
     } finally {
       Loader.load(false);
     }
+  }
+
+  Future<String?> _resolveEmployeeCompanyName() async {
+    final String? cachedCompanyName = commonController
+        .userProfileModel
+        ?.data
+        ?.profile
+        ?.companyName
+        ?.trim();
+    if (cachedCompanyName != null && cachedCompanyName.isNotEmpty) {
+      return cachedCompanyName;
+    }
+    await commonController.getEmployeeData();
+    final String? fetchedCompanyName = commonController
+        .userProfileModel
+        ?.data
+        ?.profile
+        ?.companyName
+        ?.trim();
+    return (fetchedCompanyName != null && fetchedCompanyName.isNotEmpty)
+        ? fetchedCompanyName
+        : null;
   }
 
   Future<void> _loadProductOptions() async {

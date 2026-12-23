@@ -54,14 +54,14 @@ class EditDealerProductController extends GetxController {
   IdName? selectedTaluka;
   IdName? selectedVillage;
 
+  bool get isEmployee => sharedPref.getUserRole == UserType.employee.name;
   bool get isDemoProduct => product.isDemo ?? false;
   bool get isProcessingReel => isSelectingReel || isCompressingReel;
   bool get hasExistingServerReel =>
       (product.reelVideoUrl?.trim().isNotEmpty ?? false) &&
       !hasRemovedExistingReel;
   String get _updateEndpoint =>
-      (sharedPref.getUserRole == UserType.dealer.name ||
-          sharedPref.getUserRole == UserType.employee.name)
+      (sharedPref.getUserRole == UserType.dealer.name || isEmployee)
       ? Endpoints.updateDealerProduct(product.id ?? 0)
       : updateEndpoint ?? Endpoints.updateCompanyProduct(product.id ?? 0);
 
@@ -122,10 +122,33 @@ class EditDealerProductController extends GetxController {
         : '${Endpoints.imageUrl}$normalizedPath';
   }
 
+  Future<String?> _resolveEmployeeCompanyName() async {
+    final String? cachedCompanyName = commonController
+        .userProfileModel
+        ?.data
+        ?.profile
+        ?.companyName
+        ?.trim();
+    if (cachedCompanyName != null && cachedCompanyName.isNotEmpty) {
+      return cachedCompanyName;
+    }
+    await commonController.getEmployeeData();
+    final String? fetchedCompanyName = commonController
+        .userProfileModel
+        ?.data
+        ?.profile
+        ?.companyName
+        ?.trim();
+    return (fetchedCompanyName != null && fetchedCompanyName.isNotEmpty)
+        ? fetchedCompanyName
+        : null;
+  }
+
   Future<void> _loadOptionsAndPrefill() async {
     await Future.wait<void>(<Future<void>>[
       commonController.getCategories(),
       commonController.getCrops(),
+      if (isEmployee) commonController.getEmployeeData(),
     ]);
     final int? categoryId = product.categoryId ?? product.category?.id;
     for (final Category category in commonController.categories) {
@@ -338,9 +361,13 @@ class EditDealerProductController extends GetxController {
       return;
     }
     try {
+      final String? companyName = isEmployee
+          ? await _resolveEmployeeCompanyName()
+          : txtCompany.text.trim();
       final Map<String, dynamic> params = <String, dynamic>{
         '_method': 'PUT',
-        'company_name': txtCompany.text.trim(),
+        if (companyName != null && companyName.isNotEmpty)
+          'company_name': companyName,
         'name': txtProductName.text.trim(),
         'category_id': selectedCategory?.id,
         'description': txtDescription.text.trim(),
